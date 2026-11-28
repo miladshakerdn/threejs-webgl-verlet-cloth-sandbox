@@ -2,15 +2,19 @@
 
 A 100% offline, modular, human-readable WebGL cloth and stocking physics sandbox built with **Three.js (`v0.174.0`)**, featuring a real-time **Lab Inspector**, centralized `PHYSICS_CONFIG`, **Shadow Controls**, **GLB Body Export**, **Spawnable Netted Garment Layers**, and an interactive **Texture & Wireframe Studio**.
 
-![Cloth Simulation v4 Overview](temp-images/image_2026-11-28_14-52-16%20%283%29.png)
+![Cloth Simulation v4 Overview](docs/images/cloth-sim-v4-overview.png)
 
 ---
 
 ## Preview Gallery
 
-| Lab Inspector & Physics Tuning | Scene Meshes, Shadow & Spawn Controls | Interactive Cloth Pinch & Layer Isolation |
+| Lab Inspector & Physics Tuning | Scene Meshes & Shadow Controls | Texture & Wireframe Studio |
 | :---: | :---: | :---: |
-| ![Physics Tuning & Shadows](temp-images/image_2026-11-28_14-52-16%20%282%29.png) | ![Scene Meshes & Export](temp-images/image_2026-11-28_14-52-16.png) | ![Skirt Grab & Layer Visibility](temp-images/photo_2026-11-27_14-04-51.jpg) |
+| ![Physics Tuning & Shadows](docs/images/lab-physics-shadows.png) | ![Scene Meshes & Export](docs/images/lab-scene-meshes.png) | ![Texture & Wireframe Studio](docs/images/studio-texture-wireframe.png) |
+
+| Stocking Tear & Skin Shader Detail | Interactive Skirt Pinch & Layer Isolation |
+| :---: | :---: |
+| ![Stocking Tear & Skin Shader](docs/images/stocking-tear-detail.png) | ![Interactive Skirt Pinch](docs/images/skirt-pinch-interaction.png) |
 
 ---
 
@@ -20,7 +24,7 @@ A 100% offline, modular, human-readable WebGL cloth and stocking physics sandbox
 Zero external CDN or internet requests at runtime. All libraries, textures, audio samples, and modules load locally:
 - `index.html` — Clean HTML entry point using `<script type="importmap">` mapped to `./libs/three.module.js`.
 - `libs/` — Local Three.js `v0.174.0` (`three.module.js`, `three.core.js`, `GLTFExporter.js`, `GLTFLoader.js`, `BufferGeometryUtils.js`).
-- `js/physics.js` — Cleanly formatted simulation engine, readable GLSL shaders, procedural mannequin/garment builders, and exported `PHYSICS_CONFIG`.
+- `js/physics.js` — Refactored simulation engine, readable 2-space indented GLSL shaders, procedural mannequin/garment builders, and exported `PHYSICS_CONFIG`.
 - `js/textiles.js` — Procedural canvas-generated weave, knit, tartan, and brushed wool texture maps.
 - `js/audio.js` — Web Audio synthesizer & decoded `.wav` cloth/tear/contact sound effects.
 - `js/lab-controls.js` — Collapsible **Lab Inspector** panel (Physics Tuning, Material/Shadows, `.glb` Export, Primitive Spawner, Scene Mesh Manager).
