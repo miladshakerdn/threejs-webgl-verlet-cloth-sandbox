@@ -73,3 +73,44 @@ python -m http.server 8000
 ```
 
 Then open **`http://localhost:8000`** in Chrome or Edge.
+
+---
+
+## 日本語での説明 (Japanese Guide)
+
+> [!IMPORTANT]
+> **免責事項・クレジット:** 私はこの元のシミュレーションコードおよび 3D モデルの作者ではなく、元のコードやアセットに関するいかなる責任も負いません。本リポジトリは、難読化・バンドルされた Web コードの解析・可読化や、3D モデル・オフライン実験ツールの改造を楽しむ目的のみで作成した実験用プロジェクトです。
+>
+> **原作者:** [https://x.com/liyue_ai](https://x.com/liyue_ai)
+> 原作者様から削除のご要請があった場合は、本リポジトリから速やかに削除いたします。
+
+### 概要
+**Three.js (`v0.174.0`)** をベースにした、完全オフライン・モジュール構成の WebGL 布・ストッキング物理シミュレーション実験環境です。
+
+### 主な機能
+1. **完全オフライン & モジュール構成**
+   - `index.html` の Import Map からローカルの `./libs/three.module.js`・`GLTFExporter.js` 等を読み込み、外部 CDN への通信なしで動作します。
+   - `js/physics.js` は変数名・関数名・GLSL シェーダーを可読化し、物理定数を `PHYSICS_CONFIG` として先頭に集約しています。
+2. **リアルタイム物理チューニング (`PHYSICS_CONFIG`)**
+   - **Lab Inspector** パネルのスライダーから、重力 (`Gravity`)・風の強さ (`Wind Strength`)・拘束反復回数 (`Stiffness Iterations`)・構造剛性 (`Structural Stiffness`)・空気減衰 (`Air Damping`)・ドラッグ引張強度 (`Pointer Pull Strength`) をリアルタイムで調整できます。
+3. **シャドウの有効化 / 無効化コントロール**
+   - **Skirt Shadow (`PleatedSkirt`)**: 脚やストッキングに落ちるスカートの裾の接地影（`edgeTexture`）をリアルタイムでオン/オフできます。
+   - **Yarn Shadow (`Stockings`)**: ストッキングの編み目・破れエッジから肌へ落ちる影（`yarnShadows`）をオン/オフできます。
+4. **Texture & Wireframe Studio (`js/studio.js`)**
+   - **Scene Meshes** の **`Edit`** ボタンから任意のメッシュを選択し、**Mesh Wireframe** や布の変形に追従する **Wireframe Overlay**（色・不透明度変更可）を表示できます。
+   - `ShaderMaterial` / `MeshStandardMaterial` の切り替え、色・不透明度・粗さ・メタリック調整、テクスチャスロットの確認、**2D キャンバスへの直接ペイント**、**Checker / Stripes / Net / Clear** パターン生成、画像アップロード、`.PNG` 保存に対応しています。
+   - **`+ L Net Sock` / `+ R Net Sock` / `+ Thigh Net Layer`** ボタンにより、脚に沿った編集可能なネット層（肌への影投影付き）をワンクリックで追加できます。
+5. **`.GLB` モデル出力 & テストオブジェクト生成**
+   - **`Export .GLB`** ボタンで現在のマネキン本体 (`MannequinBodyGroup`) を `mannequin-body.glb` としてダウンロードできます。
+   - **`+ Sphere` / `+ Box`** ボタンでカメラ前方にテスト用プリミティブを追加できます。
+
+### 起動方法 (Quick Start)
+
+ES Modules と `fetch()` を使用するため、ローカル HTTP サーバー経由で起動してください:
+
+```powershell
+cd cloth-sim-v4-revamped
+python -m http.server 8000
+```
+
+起動後、Chrome または Edge で **`http://localhost:8000`** を開いてください。
