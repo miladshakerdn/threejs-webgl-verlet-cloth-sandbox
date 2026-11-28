@@ -20,7 +20,7 @@ A 100% offline, modular, human-readable WebGL cloth and stocking physics sandbox
 
 | Stocking Tear & Skin Shader Detail | Interactive Skirt Pinch & Layer Isolation |
 | :---: | :---: |
-| ![Stocking Tear & Skin Shader](docs/images/stocking-tear-detail.png) | ![Interactive Skirt Pinch](docs/images/skirt-pinch-interaction.png) |
+| ![Stocking Tear & Skin Shader](docs/images/stocking-tear-detail.jpg) | ![Interactive Skirt Pinch](docs/images/skirt-pinch-interaction.jpg) |
 
 ---
 
