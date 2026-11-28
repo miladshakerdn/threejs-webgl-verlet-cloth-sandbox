@@ -1,0 +1,398 @@
+<!doctype html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#283e47" />
+    <title>Filament · 织物实验室</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="loom" viewBox="0 0 36 34">
+          <g fill="none" stroke="currentColor" stroke-width="1.65">
+            <path
+              d="M2 26C8 26 9 7 16 7s6 19 12 19c3 0 5-4 6-8M2 21C8 21 9 2 16 2s6 19 12 19c3 0 5-4 6-8M2 31C8 31 9 12 16 12s6 19 12 19c3 0 5-4 6-8"
+            />
+          </g>
+        </symbol>
+
+        <symbol id="helpIcon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M9.8 9.3a2.3 2.3 0 0 1 4.5.6c0 1.9-2.3 2-2.3 4m0 2v.2" />
+        </symbol>
+
+        <symbol id="expandIcon" viewBox="0 0 24 24">
+          <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" />
+        </symbol>
+
+        <symbol id="stitchIcon" viewBox="0 0 24 24">
+          <path d="M4 20c1-4 8-12 13-16 3-2 5 1 2 4C14 13 7 19 4 20Z" />
+          <path d="m16.5 7.5 1-1M20 4c2 2 1 5-1 7s-2 4 0 5" />
+        </symbol>
+
+        <symbol id="viewIcon" viewBox="0 0 24 24">
+          <path
+            d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M4 7.5l8 4.5v9"
+          />
+        </symbol>
+
+        <symbol id="handIcon" viewBox="0 0 24 24">
+          <path
+            d="M7.5 12V6.5a1.4 1.4 0 0 1 2.8 0v4.2-6a1.4 1.4 0 0 1 2.8 0v6-4.6a1.4 1.4 0 0 1 2.8 0v5.2-3a1.4 1.4 0 0 1 2.8 0v5.9c0 3.9-2 6.4-5.8 6.4h-.9c-2.2 0-3.9-1.2-5.1-3l-3.1-4.8a1.4 1.4 0 0 1 2.2-1.7L8 13"
+          />
+        </symbol>
+
+        <symbol id="checkIcon" viewBox="0 0 24 24">
+          <path d="m5.5 12 4.2 4.2L18.5 7" />
+        </symbol>
+
+        <symbol id="closeIcon" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </symbol>
+
+        <symbol id="wrenchIcon" viewBox="0 0 24 24">
+          <path
+            d="M14.2 5.1a5.2 5.2 0 0 0-6.5 6.6l-4.8 4.8a2.3 2.3 0 0 0 3.3 3.3l4.8-4.8a5.2 5.2 0 0 0 6.6-6.5l-3.2 3.1-2.9-2.9 3.1-3.2Z"
+          />
+        </symbol>
+
+        <symbol id="moreIcon" viewBox="0 0 24 24">
+          <g fill="currentColor" stroke="none">
+            <circle cx="5" cy="12" r="1.6" />
+            <circle cx="12" cy="12" r="1.6" />
+            <circle cx="19" cy="12" r="1.6" />
+          </g>
+        </symbol>
+
+        <symbol id="xSocial" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.491h2.039L6.486 3.24H4.298l13.313 17.404Z"
+          />
+        </symbol>
+
+        <symbol id="mailIcon" viewBox="0 0 24 24">
+          <rect x="2.8" y="5" width="18.4" height="14" rx="2.4" />
+          <path d="m3.8 6.5 8.2 6.3 8.2-6.3" />
+        </symbol>
+
+        <symbol id="immersiveIcon" viewBox="0 0 24 24">
+          <path
+            d="M3 3l18 18M10 5.5a11 11 0 0 1 2-.2c5.1 0 8.5 4.8 9.5 6.7a17 17 0 0 1-3 3.9M15.4 18.1c-1 .4-2.2.6-3.4.6-5.1 0-8.5-4.8-9.5-6.7a17 17 0 0 1 4.1-4.8M9.9 10A3 3 0 0 0 14 14.1"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <main>
+      <section id="stage" class="stage" aria-label="互动场景">
+        <canvas
+          id="scene"
+          tabindex="0"
+          aria-label="拖动丝袜或裙摆，滑动背景旋转。按住空格配合方向键拉伸。"
+        ></canvas>
+
+        <header class="topbar">
+          <div class="brand">
+            <svg aria-hidden="true"><use href="#loom" /></svg
+            ><span>Filament</span><small>织物实验室</small>
+          </div>
+
+          <nav id="exploreNav" aria-label="更多操作">
+            <button
+              id="exploreToggle"
+              class="round"
+              type="button"
+              title="展开更多操作"
+              aria-label="展开更多操作"
+              aria-controls="exploreActions"
+              aria-expanded="false"
+            >
+              <svg aria-hidden="true">
+                <use class="more-mark" href="#moreIcon" />
+                <use class="close-mark" href="#closeIcon" />
+              </svg>
+            </button>
+
+            <div id="exploreActions" hidden>
+              <button
+                id="immersiveToggle"
+                class="round"
+                type="button"
+                title="进入沉浸模式"
+                aria-label="进入沉浸模式"
+              >
+                <span class="immersive-face"
+                  ><svg aria-hidden="true"><use href="#immersiveIcon" /></svg
+                  ><span>退出沉浸</span></span
+                >
+              </button>
+
+              <button
+                type="button"
+                class="round"
+                id="musicToggle"
+                aria-label="播放《情调之夜》"
+                title="播放《情调之夜》"
+                aria-controls="musicPlayer"
+                aria-pressed="false"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M9 17V6l11-2v11M9 9l11-2" />
+                  <ellipse cx="6" cy="17.5" rx="3" ry="2.5" />
+                  <ellipse cx="17" cy="15.5" rx="3" ry="2.5" />
+                </svg>
+              </button>
+
+              <a
+                class="round"
+                href="https://x.com/liyue_ai"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="作者的 X · @liyue_ai"
+                aria-label="在新标签页打开作者的 X 主页 @liyue_ai"
+                ><svg aria-hidden="true"><use href="#xSocial" /></svg
+              ></a>
+
+              <a
+                class="round"
+                href="mailto:liyue071714118@gmail.com"
+                title="问题反馈 · liyue071714118@gmail.com"
+                aria-label="邮件反馈至 liyue071714118@gmail.com"
+                ><svg aria-hidden="true"><use href="#mailIcon" /></svg
+              ></a>
+
+              <button
+                id="help"
+                class="round"
+                aria-label="操作指南"
+                title="操作指南"
+              >
+                <svg><use href="#helpIcon" /></svg>
+              </button>
+            </div>
+          </nav>
+        </header>
+
+        <audio
+          id="musicPlayer"
+          src="assets/audio/night-blues.mp3"
+          preload="auto"
+          loop
+          hidden
+        ></audio>
+
+        <div class="grab-hint" id="grabHint">
+          <span></span><i></i><b>捏住并拖动</b>
+        </div>
+
+        <div class="dock">
+          <button
+            id="materials"
+            aria-expanded="false"
+            aria-haspopup="dialog"
+            aria-controls="materialPanel"
+          >
+            <canvas
+              class="chip"
+              width="64"
+              height="68"
+              aria-hidden="true"
+            ></canvas
+            ><span><small>材质</small><b id="activeFabric">墨黑 · 20 D</b></span
+            ><svg viewBox="0 0 24 24"><path d="m7 14 5-5 5 5" /></svg>
+          </button>
+
+          <div class="tools">
+            <button id="unpin" class="action" hidden>松开固定</button
+            ><button
+              id="undoTear"
+              class="action"
+              hidden
+              title="撤销最近一次破损（Ctrl / ⌘ + Z）"
+              aria-label="撤销最近一次破损"
+            >
+              ↶</button
+            ><button id="repair" class="action" hidden>
+              <svg><use href="#stitchIcon" /></svg>复原</button
+            ><button
+              id="zoom"
+              class="round"
+              title="设置"
+              aria-label="设置"
+              aria-controls="zoomPanel"
+              aria-expanded="false"
+            >
+              <svg><use href="#wrenchIcon" /></svg>
+            </button>
+
+            <button
+              id="expand"
+              class="round"
+              aria-label="全屏查看"
+              title="全屏查看"
+            >
+              <svg><use href="#expandIcon" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <section id="zoomPanel" aria-label="设置" hidden>
+          <div>
+            <label for="magnification">缩放</label
+            ><output id="zoomValue" for="magnification">1.00×</output>
+          </div>
+          <input
+            id="magnification"
+            type="range"
+            min="1"
+            max="8"
+            step="0.01"
+            value="1"
+            aria-label="放大倍率"
+          /><button id="resetZoom">回到全景</button>
+          <fieldset class="inspect-options">
+            <legend>观察设置</legend>
+            <label><input type="checkbox" id="stillAir" /> 暂停风</label
+            ><label><input type="checkbox" id="sideLight" /> 侧光</label
+            ><label
+              ><input type="checkbox" id="soundOn" checked /> 织物声音</label
+            ><label><input type="checkbox" id="touchPulse" /> 触觉反馈</label>
+          </fieldset>
+        </section>
+
+        <div id="toast" class="stage-toast" role="status"></div>
+        <div id="error" hidden></div>
+
+        <dialog id="materialPanel" aria-labelledby="materialTitle">
+          <form method="dialog">
+            <button class="x" aria-label="关闭材质面板">
+              <svg><use href="#closeIcon" /></svg>
+            </button>
+          </form>
+          <div class="panel-title"><h1 id="materialTitle">材质搭配</h1></div>
+
+          <div class="garments" role="tablist" aria-label="服装类别">
+            <button
+              id="stockingTab"
+              role="tab"
+              aria-controls="stockingPanel"
+              aria-selected="true"
+            >
+              丝袜
+            </button>
+
+            <button
+              id="skirtTab"
+              role="tab"
+              aria-controls="skirtPanel"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              短裙
+            </button>
+          </div>
+
+          <div id="stockingPanel" role="tabpanel" aria-labelledby="stockingTab">
+            <div class="swatches" id="stockingSwatches"></div>
+
+            <section class="group settings">
+              <h2>材质调节</h2>
+              <label for="denier"
+                >纱线粗细<output id="denValue" for="denier">20 D</output></label
+              ><input
+                type="range"
+                id="denier"
+                min="8"
+                max="60"
+                step="1"
+                value="20"
+              /><label for="elastic"
+                >弹性<output id="elasticValue" for="elastic">65%</output></label
+              ><input type="range" id="elastic" min="20" max="95" value="65" />
+            </section>
+
+            <section class="group feedback">
+              <div class="tension-title">
+                <h2>拉伸张力</h2>
+                <output id="strain">0%</output>
+              </div>
+              <div class="meter" aria-hidden="true"></div>
+              <p id="condition"><i></i><span>织物完好</span></p>
+            </section>
+          </div>
+          <div
+            id="skirtPanel"
+            role="tabpanel"
+            aria-labelledby="skirtTab"
+            hidden
+          >
+            <div class="swatches" id="skirtSwatches"></div>
+          </div>
+        </dialog>
+        <dialog id="guide">
+          <form method="dialog">
+            <button class="x" aria-label="关闭">
+              <svg><use href="#closeIcon" /></svg>
+            </button>
+            <div class="english">Filament</div>
+            <h2>操作指南</h2>
+            <dl>
+              <dt>捏起织物</dt>
+              <dd>
+                按住任意一侧腿上的完好纱面或破口边缘，向旁边轻拖。松手后，织物会回弹并重新贴合腿面。
+              </dd>
+              <dt>牵动裙摆</dt>
+              <dd>
+                捏住裙摆下缘向侧面拖动，观察附近的褶皱展开。松手后，裙摆会落下并逐渐收稳。
+              </dd>
+              <dt>旋转模型</dt>
+              <dd>
+                滑动空白背景可以环绕查看。也可在模型上用鼠标右键或按住 Shift
+                拖动。<span class="guide-views"
+                  ><button type="button" data-view="0">回到正面</button
+                  ><button type="button" data-view="1">查看侧面</button></span
+                >
+              </dd>
+              <dt>放大与移动</dt>
+              <dd>
+                鼠标指向细节并滚动可连续缩放，按住中键或 Alt
+                拖动可平移。触屏用双指开合缩放、并拢滑动平移。点右下角的扳手可调节倍率或回到全景。键盘聚焦模型后按
+                +、− 缩放，0 复位。
+              </dd>
+              <dt>观察抽丝</dt>
+              <dd>
+                越接近极限，织物的摩擦声越紧。继续拉动直到张力表满格，丝袜会破裂。切换视角可观察破口，点按画面下方的「复原」即可复原。弯箭头可撤销最近一次破损，也可按
+                Ctrl / ⌘ + Z。扳手设置里可以调整风、侧光、声音和触觉。
+              </dd>
+              <dt>键盘操作</dt>
+              <dd>
+                用 Tab
+                聚焦模型，方向键旋转视角。按住空格抓住织物，用方向键拉伸，松开空格释放。拉伸时按
+                1 可固定手套，再按一次松开。按 R 或 2 修复。
+              </dd>
+            </dl>
+            <button class="repair">开始体验</button>
+          </form>
+        </dialog>
+      </section>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./libs/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="js/physics.js"></script>
+  </body>
+</html>
