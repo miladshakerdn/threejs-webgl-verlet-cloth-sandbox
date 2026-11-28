@@ -1,5 +1,7 @@
 # Filament · Cloth Simulation v4 (Revamped Offline Lab & Studio)
 
+`threejs` · `webgl` · `cloth-simulation` · `verlet-integration` · `pbd` · `glsl-shaders` · `texture-editor` · `wireframe` · `gltf-exporter` · `offline-first`
+
 > [!IMPORTANT]
 > **Disclaimer & Attribution:** I am **not** the original author of this simulation or 3D model, and I disclaim any responsibility for the underlying code or assets. This project was modified purely for fun and educational purposes—specifically for experimenting with unpacking/de-obfuscating bundled web code, adding offline lab tools, and modifying the 3D scene/model.
 >
@@ -114,3 +116,11 @@ python -m http.server 8000
 ```
 
 起動後、Chrome または Edge で **`http://localhost:8000`** を開いてください。
+
+---
+
+## Topics & Keywords
+
+**Topics:** `threejs`, `webgl`, `cloth-simulation`, `verlet-integration`, `position-based-dynamics`, `pbd`, `glsl-shaders`, `physics-simulation`, `3d-graphics`, `wireframe`, `texture-painter`, `gltf-exporter`, `offline-first`, `vanilla-javascript`
+
+**Keywords:** Three.js cloth simulation sandbox, Position-Based Dynamics skirt physics, Verlet integration WebGL, custom GLSL skin & knit shaders, interactive texture painter, real-time wireframe overlay, offline 3D physics lab, GLB mannequin exporter.
