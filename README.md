@@ -1,4 +1,4 @@
-# Filament · Cloth Simulation v4 (Revamped Offline Lab & Studio)
+# Filament · Cloth Simulation (Revamped Offline Lab & Studio)
 
 `threejs` · `webgl` · `cloth-simulation` · `verlet-integration` · `pbd` · `glsl-shaders` · `texture-editor` · `wireframe` · `gltf-exporter` · `offline-first`
 
