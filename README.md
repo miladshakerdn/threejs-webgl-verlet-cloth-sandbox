@@ -1,5 +1,11 @@
 # Filament · Cloth Simulation v4 (Revamped Offline Lab & Studio)
 
+> [!IMPORTANT]
+> **Disclaimer & Attribution:** I am **not** the original author of this simulation or 3D model, and I disclaim any responsibility for the underlying code or assets. This project was modified purely for fun and educational purposes—specifically for experimenting with unpacking/de-obfuscating bundled web code, adding offline lab tools, and modifying the 3D scene/model.
+>
+> **Original Creator:** [https://x.com/liyue_ai](https://x.com/liyue_ai)
+> Should the original creator request its removal, this repository and its contents will be taken down promptly.
+
 A 100% offline, modular, human-readable WebGL cloth and stocking physics sandbox built with **Three.js (`v0.174.0`)**, featuring a real-time **Lab Inspector**, centralized `PHYSICS_CONFIG`, **Shadow Controls**, **GLB Body Export**, **Spawnable Netted Garment Layers**, and an interactive **Texture & Wireframe Studio**.
 
 ![Cloth Simulation v4 Overview](docs/images/cloth-sim-v4-overview.png)
